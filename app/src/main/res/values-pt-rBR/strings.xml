@@ -35,9 +35,9 @@
     <string name="pref_auto_mode_desc">Inicia e para automaticamente com base nas condições especificadas.</string>
     <string name="pref_network_conditions_name">Condições da rede</string>
     <string name="pref_network_conditions_desc">Executa quando conectado a determinados tipos de rede ou redes Wi-Fi.</string>
-    <string name="pref_run_on_battery_name">Execução com energia da bateria.</string>
+    <string name="pref_run_on_battery_name">Executar com energia da bateria</string>
     <string name="pref_run_on_battery_desc">O Syncthing é executado quando o dispositivo está funcionando com bateria e o nível da bateria é de pelo menos %1$d%%. O Syncthing sempre é executado quando conectado à tomada.</string>
-    <string name="pref_respect_battery_saver_name">Respeitar o modo de economia de bateria.</string>
+    <string name="pref_respect_battery_saver_name">Respeitar o modo de economia de bateria</string>
     <string name="pref_respect_battery_saver_desc">Só funciona quando o modo de economia de bateria do Android estiver desativado.</string>
     <string name="pref_respect_auto_sync_data_name">Respeitar a configuração de sincronização automática de dados</string>
     <string name="pref_respect_auto_sync_data_desc">Executar somente quando a configuração de sincronização automática de dados do Android estiver ativada.</string>
@@ -79,7 +79,7 @@
     <string name="pref_sync_schedule_desc">Sincronizar por %2$s durante cada janela de %1$s.</string>
     <string name="pref_sync_schedule_idle_name">Pare mais cedo quando estiver ocioso</string>
     <string name="pref_sync_schedule_idle_desc">Stop Syncthing before the sync window ends if at least one device connected and all folders have been idle for %1$s.</string>
-    <string name="pref_sync_schedule_battery_only_name">Use a programação de tempo somente quando a bateria estiver funcionando.</string>
+    <string name="pref_sync_schedule_battery_only_name">Use a programação de tempo somente quando a bateria estiver funcionando</string>
     <string name="pref_sync_schedule_battery_only_desc">Quando conectado, o cronograma será ignorado.</string>
     <string name="action_details">Detalhes</string>
     <string name="dialog_error_details_title">Detalhes do erro</string>
@@ -131,19 +131,19 @@
     <string name="notification_channel_conflicts_desc">Alertas para conflitos encontrados durante a sincronização</string>
     <string name="notification_channel_alerts_name">Alertas do Syncthing</string>
     <string name="notification_channel_alerts_desc">Solicitações de dispositivos/pastas e outros alertas relatados pelo Syncthing</string>
-    <string name="notification_persistent_running_title">O Syncthing está em execução.</string>
-    <string name="notification_persistent_not_running_title">O Syncthing não está executando.</string>
-    <string name="notification_persistent_paused_title">O Syncthing está pausado.</string>
-    <string name="notification_persistent_starting_title">O Syncthing está iniciando.</string>
-    <string name="notification_persistent_stopping_title">O Syncthing está parando.</string>
+    <string name="notification_persistent_running_title">O Syncthing está em execução</string>
+    <string name="notification_persistent_not_running_title">O Syncthing não está executando</string>
+    <string name="notification_persistent_paused_title">O Syncthing está pausado</string>
+    <string name="notification_persistent_starting_title">O Syncthing está iniciando</string>
+    <string name="notification_persistent_stopping_title">O Syncthing está parando</string>
     <string name="notification_persistent_importing_title">Importando configuração</string>
     <string name="notification_persistent_exporting_title">Exportando configuração</string>
     <string name="notification_failure_run_title">Falha ao executar o Syncthing</string>
     <string name="notification_failure_run_message">O Syncthing não funcionou corretamente. Para evitar um loop de reinicialização, o Syncthing foi interrompido e colocado em modo manual.</string>
     <plurals name="notification_conflicts_title">
-        <item quantity="one">Foi encontrado %d conflito de sincronização.</item>
-        <item quantity="many">Foram encontrados %d conflitos de sincronização.</item>
-        <item quantity="other">Foram encontrados %d conflitos de sincronização.</item>
+        <item quantity="one">Foi encontrado %d conflito de sincronização</item>
+        <item quantity="many">Foram encontrados %d conflitos de sincronização</item>
+        <item quantity="other">Foram encontrados %d conflitos de sincronização</item>
     </plurals>
     <plurals name="notification_syncthing_alerts_title">
         <item quantity="one">%d alerta do Syncthing</item>
@@ -164,7 +164,7 @@
     <string name="blocked_reason_on_battery">• Funcionamento com bateria</string>
     <string name="blocked_reason_low_battery">• O nível da bateria está baixo</string>
     <string name="blocked_reason_battery_saver">• O modo de economia de bateria está ativado</string>
-    <string name="blocked_reason_auto_sync_data">• A sincronização automática de dados está desativada.</string>
+    <string name="blocked_reason_auto_sync_data">• A sincronização automática de dados está desativada</string>
     <string name="blocked_reason_time_schedule">• Fora do horário previsto</string>
     <plurals name="folder_state_idle">
         <item quantity="one">• %d pasta atualizada</item>
