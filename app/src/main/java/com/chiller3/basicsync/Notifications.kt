@@ -146,7 +146,7 @@ class Notifications(private val context: Context) {
             SyncthingService.RunState.EXPORTING -> R.string.notification_persistent_exporting_title
         }
 
-        val (id, channel) = if (runState.showAsRunning) {
+        val [id, channel] = if (runState.showAsRunning) {
             ID_PERSISTENT_STARTED to CHANNEL_ID_PERSISTENT_STARTED
         } else {
             ID_PERSISTENT_STOPPED to CHANNEL_ID_PERSISTENT_STOPPED
@@ -162,7 +162,7 @@ class Notifications(private val context: Context) {
                 var nonScheduleBlockedReasons = false
 
                 if (runState.showBlockedReasons) {
-                    for ((i, reason) in state.blockedReasons.withIndex()) {
+                    for ([i, reason] in state.blockedReasons.withIndex()) {
                         if (i > 0) {
                             append('\n')
                         }
@@ -186,7 +186,7 @@ class Notifications(private val context: Context) {
                             state.deviceStates.connected,
                         ))
 
-                        for ((resId, count) in arrayOf(
+                        for ([resId, count] in arrayOf(
                             R.plurals.device_state_syncing to state.deviceStates.syncing,
                             R.plurals.device_state_pending to state.deviceStates.pending,
                             R.plurals.folder_state_idle to state.folderStates.idle,
@@ -344,7 +344,7 @@ class Notifications(private val context: Context) {
 
         val notification = Notification.Builder(context, CHANNEL_ID_CONFLICTS).run {
             val text = buildString {
-                for ((i, conflict) in conflicts.withIndex()) {
+                for ([i, conflict] in conflicts.withIndex()) {
                     if (i > 0) {
                         append("\n")
                     }

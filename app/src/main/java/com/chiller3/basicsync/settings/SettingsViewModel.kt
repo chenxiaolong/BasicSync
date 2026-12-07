@@ -59,7 +59,7 @@ class SettingsViewModel : ViewModel() {
         preRunAction: SyncthingService.PreRunAction,
         exception: Exception?,
     ) {
-        val (success, failure) = when (preRunAction) {
+        val [success, failure] = when (preRunAction) {
             is SyncthingService.PreRunAction.Import ->
                 SettingsAlert.ImportSucceeded to SettingsAlert::ImportFailed
             is SyncthingService.PreRunAction.Export ->

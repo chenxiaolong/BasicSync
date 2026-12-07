@@ -141,7 +141,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
 
         fun decodeSafUri(encoded: String): Pair<Uri, String?> {
             val separator = encoded.indexOf('/')
-            val (uriEncoded, path) = if (separator < 0) {
+            val [uriEncoded, path] = if (separator < 0) {
                 encoded to null
             } else {
                 encoded.substring(0, separator) to encoded.substring(separator + 1)
@@ -389,7 +389,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                     add(ConflictItem(shortenedPath.toString(), uri))
                 }
 
-                for ((child, parent) in saf) {
+                for ([child, parent] in saf) {
                     // This will never throw IllegalArgumentException. The URIs returned here by
                     // stbridge originate from SyncthingSafClient.
                     val parentDocumentUri = DocumentsContract.buildDocumentUri(
@@ -775,7 +775,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                         sendStateBroadcast(serviceState)
                     }
 
-                    val (id, notification) = notifications.createPersistentNotification(serviceState)
+                    val [id, notification] = notifications.createPersistentNotification(serviceState)
                     var type = 0
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
