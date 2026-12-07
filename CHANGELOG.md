@@ -11,6 +11,7 @@
 
 * Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #300])
 * Update dependencies ([PR #301])
+* Sync translations from Weblate ([PR #298])
 
 ### Version 3.30
 
@@ -696,5 +697,6 @@
 [PR #294]: https://github.com/chenxiaolong/BasicSync/pull/294
 [PR #295]: https://github.com/chenxiaolong/BasicSync/pull/295
 [PR #296]: https://github.com/chenxiaolong/BasicSync/pull/296
+[PR #298]: https://github.com/chenxiaolong/BasicSync/pull/298
 [PR #300]: https://github.com/chenxiaolong/BasicSync/pull/300
 [PR #301]: https://github.com/chenxiaolong/BasicSync/pull/301
