@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #300])
+
 ### Version 3.30
 
 * Add setting to disable receiving announcement packets for local discovery ([PR #295])
@@ -691,3 +695,4 @@
 [PR #294]: https://github.com/chenxiaolong/BasicSync/pull/294
 [PR #295]: https://github.com/chenxiaolong/BasicSync/pull/295
 [PR #296]: https://github.com/chenxiaolong/BasicSync/pull/296
+[PR #300]: https://github.com/chenxiaolong/BasicSync/pull/300
