@@ -45,22 +45,13 @@ fun ConflictsScreen(
     var showDocumentsUIAlert by rememberSaveable { mutableStateOf(false) }
 
     rememberServiceEventWatcher(
-        listener = object : SyncthingService.ServiceListener {
-            override fun onMissingStoragePermissions(local: Boolean, saf: List<Uri>) {}
+        listener = object : ServiceEventListener() {
+            override fun onExitRequested(watcher: ServiceEventWatcher) = onExit()
 
-            override fun onExitRequested() = onExit()
-
-            override fun onRunStateChanged(
-                state: SyncthingService.ServiceState,
-                guiInfo: SyncthingService.GuiInfo?,
-            ) {}
-
-            override fun onPreRunActionResult(
-                preRunAction: SyncthingService.PreRunAction,
-                exception: Exception?,
-            ) {}
-
-            override fun onConflictsUpdated(conflictsInfo: SyncthingService.ConflictsInfo) {
+            override fun onConflictsUpdated(
+                watcher: ServiceEventWatcher,
+                conflictsInfo: SyncthingService.ConflictsInfo,
+            ) {
                 val conflicts = conflictsInfo.items(context)
                 if (conflicts.isEmpty()) {
                     onBack()

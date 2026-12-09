@@ -210,29 +210,37 @@ fun SettingsScreen(
     var conflicts by rememberSaveable { mutableIntStateOf(0) }
 
     val watcher = rememberServiceEventWatcher(
-        listener = object : SyncthingService.ServiceListener {
-            override fun onMissingStoragePermissions(local: Boolean, saf: List<Uri>) {
+        listener = object : ServiceEventListener() {
+            override fun onMissingStoragePermissions(
+                watcher: ServiceEventWatcher,
+                local: Boolean,
+                saf: List<Uri>,
+            ) {
                 missingLocal = local
                 missingSaf = saf
             }
 
-            override fun onExitRequested() = onExit()
+            override fun onExitRequested(watcher: ServiceEventWatcher) = onExit()
 
             override fun onRunStateChanged(
+                watcher: ServiceEventWatcher,
                 state: SyncthingService.ServiceState,
-                guiInfo: SyncthingService.GuiInfo?,
             ) {
                 viewModel.serviceState.update { state }
             }
 
             override fun onPreRunActionResult(
+                watcher: ServiceEventWatcher,
                 preRunAction: SyncthingService.PreRunAction,
                 exception: Exception?,
             ) {
                 viewModel.onPreRunActionResult(preRunAction, exception)
             }
 
-            override fun onConflictsUpdated(conflictsInfo: SyncthingService.ConflictsInfo) {
+            override fun onConflictsUpdated(
+                watcher: ServiceEventWatcher,
+                conflictsInfo: SyncthingService.ConflictsInfo,
+            ) {
                 conflicts = conflictsInfo.local.size + conflictsInfo.saf.size
             }
         },

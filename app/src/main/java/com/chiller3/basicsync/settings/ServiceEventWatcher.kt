@@ -23,7 +23,7 @@ import com.chiller3.basicsync.syncthing.SyncthingService
 @Composable
 fun rememberServiceEventWatcher(
     lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current,
-    listener: SyncthingService.ServiceListener,
+    listener: ServiceEventListener,
 ): ServiceEventWatcher {
     val context = LocalContext.current
     val watcher = remember(lifecycleOwner) { ServiceEventWatcher(listener) }
@@ -39,8 +39,40 @@ fun rememberServiceEventWatcher(
     return watcher
 }
 
+abstract class ServiceEventListener {
+    open fun onMissingStoragePermissions(
+        watcher: ServiceEventWatcher,
+        local: Boolean,
+        saf: List<Uri>,
+    ) {}
+
+    open fun onExitRequested(watcher: ServiceEventWatcher) {}
+
+    open fun onRunStateChanged(
+        watcher: ServiceEventWatcher,
+        state: SyncthingService.ServiceState,
+    ) {}
+
+    open fun onPreRunActionResult(
+        watcher: ServiceEventWatcher,
+        preRunAction: SyncthingService.PreRunAction,
+        exception: Exception?,
+    ) {}
+
+    open fun onConflictsUpdated(
+        watcher: ServiceEventWatcher,
+        conflictsInfo: SyncthingService.ConflictsInfo,
+    ) {}
+
+    open fun onGuiReady(
+        watcher: ServiceEventWatcher,
+        address: String,
+        cert: ByteArray,
+    ) {}
+}
+
 class ServiceEventWatcher internal constructor(
-    private val listener: SyncthingService.ServiceListener,
+    private val listener: ServiceEventListener,
 ) : ServiceConnection, SyncthingService.ServiceListener {
     private var binder: SyncthingService.ServiceBinder? = null
     private val handler = Handler(Looper.getMainLooper())
@@ -77,7 +109,7 @@ class ServiceEventWatcher internal constructor(
 
     override fun onServiceDisconnected(name: ComponentName) {
         onBinderGone()
-        listener.onExitRequested()
+        listener.onExitRequested(this)
     }
 
     private fun onBinderGone() {
@@ -86,29 +118,30 @@ class ServiceEventWatcher internal constructor(
     }
 
     override fun onMissingStoragePermissions(local: Boolean, saf: List<Uri>) {
-        handler.post { listener.onMissingStoragePermissions(local, saf) }
+        handler.post { listener.onMissingStoragePermissions(this, local, saf) }
     }
 
     override fun onExitRequested() {
-        handler.post { listener.onExitRequested() }
+        handler.post { listener.onExitRequested(this) }
     }
 
-    override fun onRunStateChanged(
-        state: SyncthingService.ServiceState,
-        guiInfo: SyncthingService.GuiInfo?,
-    ) {
-        handler.post { listener.onRunStateChanged(state, guiInfo) }
+    override fun onRunStateChanged(state: SyncthingService.ServiceState) {
+        handler.post { listener.onRunStateChanged(this, state) }
     }
 
     override fun onPreRunActionResult(
         preRunAction: SyncthingService.PreRunAction,
         exception: Exception?,
     ) {
-        handler.post { listener.onPreRunActionResult(preRunAction, exception) }
+        handler.post { listener.onPreRunActionResult(this, preRunAction, exception) }
     }
 
     override fun onConflictsUpdated(conflictsInfo: SyncthingService.ConflictsInfo) {
-        handler.post { listener.onConflictsUpdated(conflictsInfo) }
+        handler.post { listener.onConflictsUpdated(this, conflictsInfo) }
+    }
+
+    override fun onGuiReady(address: String, cert: ByteArray) {
+        handler.post { listener.onGuiReady(this, address, cert) }
     }
 
     fun runWithBinder(block: (SyncthingService.ServiceBinder) -> Unit) {

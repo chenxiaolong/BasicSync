@@ -526,17 +526,6 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
         @GuardedBy("stateLock")
         get() = syncthingApp != null
 
-    private val guiInfo: GuiInfo?
-        @GuardedBy("stateLock")
-        get() = syncthingApp?.let {
-            GuiInfo(
-                address = it.guiAddress(),
-                user = it.guiUser(),
-                apiKey = it.guiApiKey(),
-                cert = it.guiTlsCert(),
-            )
-        }
-
     @GuardedBy("stateLock")
     private val listeners = HashSet<ServiceListener>()
 
@@ -765,9 +754,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                     deviceStateTracker.updateBusyFolders(serviceState.folderStates)
                     deviceStateTracker.updateConnectedDevices(serviceState.deviceStates)
 
-                    val guiInfo = guiInfo
-
-                    allListeners { it.onRunStateChanged(serviceState, guiInfo) }
+                    allListeners { it.onRunStateChanged(serviceState) }
                 }
 
                 if (!serviceState.equivalent(lastServiceState) || forceShowNotification) {
@@ -1111,45 +1098,18 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
         }
     }
 
-    data class GuiInfo(
-        val address: String,
-        val user: String,
-        val apiKey: String,
-        val cert: ByteArray,
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as GuiInfo
-
-            if (address != other.address) return false
-            if (user != other.user) return false
-            if (apiKey != other.apiKey) return false
-            if (!cert.contentEquals(other.cert)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = address.hashCode()
-            result = 31 * result + user.hashCode()
-            result = 31 * result + apiKey.hashCode()
-            result = 31 * result + cert.contentHashCode()
-            return result
-        }
-    }
-
     interface ServiceListener {
         fun onMissingStoragePermissions(local: Boolean, saf: List<Uri>)
 
         fun onExitRequested()
 
-        fun onRunStateChanged(state: ServiceState, guiInfo: GuiInfo?)
+        fun onRunStateChanged(state: ServiceState)
 
         fun onPreRunActionResult(preRunAction: PreRunAction, exception: Exception?)
 
         fun onConflictsUpdated(conflictsInfo: ConflictsInfo)
+
+        fun onGuiReady(address: String, cert: ByteArray)
     }
 
     inner class ServiceBinder : Binder() {
@@ -1162,7 +1122,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                 }
 
                 listener.onMissingStoragePermissions(missingLocal, missingSaf)
-                listener.onRunStateChanged(lastServiceState!!, guiInfo)
+                listener.onRunStateChanged(lastServiceState!!)
                 listener.onConflictsUpdated(syncthingConflicts)
             }
         }
@@ -1193,6 +1153,23 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                 preRunActions.add(PreRunAction.Export(uri, password))
                 handleStateChangeLocked()
             }
+        }
+
+        fun requestGuiInfo() = synchronized(stateLock) {
+            val syncthingApp = syncthingApp
+            if (syncthingApp == null) {
+                Log.w(TAG, "Requested GUI information when Syncthing is not running")
+                return@synchronized
+            }
+
+            var uri = syncthingApp.guiAddress().toUri()
+            val token = syncthingApp.newMagicToken()
+
+            if (token.isNotEmpty()) {
+                uri = uri.buildUpon().appendQueryParameter("token", token).build()
+            }
+
+            allListeners { it.onGuiReady(uri.toString(), syncthingApp.guiTlsCert()) }
         }
     }
 }

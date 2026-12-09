@@ -17,7 +17,6 @@ import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.Settings
-import android.util.Base64
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.ConsoleMessage
@@ -130,43 +129,32 @@ fun WebUiScreen(
     var guiUri by remember { mutableStateOf<Uri?>(null) }
     var guiCert by remember { mutableStateOf<X509Certificate?>(null) }
     rememberServiceEventWatcher(
-        listener = object : SyncthingService.ServiceListener {
-            override fun onMissingStoragePermissions(local: Boolean, saf: List<Uri>) {}
-
-            override fun onExitRequested() = onExit()
+        listener = object : ServiceEventListener() {
+            override fun onExitRequested(watcher: ServiceEventWatcher) = onExit()
 
             override fun onRunStateChanged(
+                watcher: ServiceEventWatcher,
                 state: SyncthingService.ServiceState,
-                guiInfo: SyncthingService.GuiInfo?,
             ) {
                 if (!state.runState.webUiAvailable) {
                     onClose()
                 }
 
-                if (guiInfo != null && webView.url == null) {
-                    guiUri = guiInfo.address.toUri()
-                    guiCert = loadDer(guiInfo.cert)
-
-                    // Use basic auth because Android's WebView has no sane way to pass in
-                    // "X-Api-Key" nor "Authorization: Bearer" for each request. Basic auth is the
-                    // only method that'll persist throughout the session, so stbridge forcibly sets
-                    // the password to the API key.
-                    val authorization = Base64.encodeToString(
-                        "${guiInfo.user}:${guiInfo.apiKey}".encodeToByteArray(),
-                        Base64.NO_WRAP,
-                    )
-                    val headers = mapOf("Authorization" to "Basic $authorization")
-
-                    webView.loadUrl(guiInfo.address, headers)
+                if (webView.url == null) {
+                    watcher.runWithBinder { it.requestGuiInfo() }
                 }
             }
 
-            override fun onPreRunActionResult(
-                preRunAction: SyncthingService.PreRunAction,
-                exception: Exception?,
-            ) {}
+            override fun onGuiReady(
+                watcher: ServiceEventWatcher,
+                address: String,
+                cert: ByteArray,
+            ) {
+                guiUri = address.toUri()
+                guiCert = loadDer(cert)
 
-            override fun onConflictsUpdated(conflictsInfo: SyncthingService.ConflictsInfo) {}
+                webView.loadUrl(address, emptyMap())
+            }
         },
     )
 

@@ -286,16 +286,12 @@ func (app *SyncthingApp) GuiAddress() string {
 	return app.cfg.GUI().URL()
 }
 
-func (app *SyncthingApp) GuiUser() string {
-	return app.cfg.GUI().User
-}
-
-func (app *SyncthingApp) GuiApiKey() string {
-	return app.cfg.GUI().APIKey
-}
-
 func (app *SyncthingApp) GuiTlsCert() []byte {
 	return app.guiCert.Raw
+}
+
+func (app *SyncthingApp) NewMagicToken() string {
+	return app.app.NewMagicToken()
 }
 
 type SyncthingStatusReceiver interface {
