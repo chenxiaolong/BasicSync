@@ -7,6 +7,14 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Update Syncthing to 2.2.0 ([PR #303])
+  * Users who set custom passwords no longer need to log into the web UI once.
+  * It's now impossible to get locked out of the app's web UI by forgetting a custom password.
+* Update golang to 1.27.5 ([PR #303])
+  * Includes post-quantum cryptography-related improvements for TLS.
+
 ### Version 3.31
 
 * Respect Android's setting for whether to temporarily show the last character when typing in a password field ([PR #300])
@@ -700,3 +708,4 @@
 [PR #298]: https://github.com/chenxiaolong/BasicSync/pull/298
 [PR #300]: https://github.com/chenxiaolong/BasicSync/pull/300
 [PR #301]: https://github.com/chenxiaolong/BasicSync/pull/301
+[PR #303]: https://github.com/chenxiaolong/BasicSync/pull/303
