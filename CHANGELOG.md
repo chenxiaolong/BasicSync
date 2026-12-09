@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 3.32
 
 * Update Syncthing to 2.2.0 ([PR #303])
   * Users who set custom passwords no longer need to log into the web UI once.
