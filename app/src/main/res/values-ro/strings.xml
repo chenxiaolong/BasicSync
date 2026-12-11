@@ -251,4 +251,6 @@
     <string name="timestamp_stopping_at">• Se va opri la %s</string>
     <string name="pref_allow_multicast_name">Primirea pachetelor de anunțuri</string>
     <string name="pref_allow_multicast_desc">Permiterea primirii pachetelor de anunțuri îmbunătățește fiabilitatea detectării locale, dar poate duce la un consum mai mare al bateriei.</string>
+    <string name="pref_allow_media_location_name">Permite accesul la locație media</string>
+    <string name="pref_allow_media_location_desc">Necesar în anumite configurații pentru a împiedica sistemul Android să modifice imaginile și videoclipurile în scopul eliminării etichetelor de localizare GPS.</string>
 </resources>
