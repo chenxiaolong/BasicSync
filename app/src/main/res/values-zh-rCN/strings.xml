@@ -208,4 +208,6 @@
     <string name="timestamp_stopping_at">• 将于 %s 停止</string>
     <string name="pref_allow_multicast_name">接收广播数据包</string>
     <string name="pref_allow_multicast_desc">允许传入的广播数据包可提高本地发现的可靠性，但可能会导致耗电量增加。</string>
+    <string name="pref_allow_media_location_name">允许媒体位置权限</string>
+    <string name="pref_allow_media_location_desc">某些设备需要此权限防止 Android 系统修改图片和视频来掩盖 GPS 位置标签。</string>
 </resources>
