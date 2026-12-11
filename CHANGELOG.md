@@ -14,6 +14,7 @@
     * Shared folders that use storage access framework on all Android >=10 devices.
     * Shared folders that use direct file access on certain Xiaomi devices.
   * After granting the permission, Syncthing must be forced to reread all files inside the affected shared folders. The easiest way is to export and reimport the configuration. Removing and readding the shared folders also works.
+* Scroll to the top to make missing permissions visible after importing a config that requires additional storage permissions ([PR #306])
 
 ### Version 3.32
 
@@ -719,3 +720,4 @@
 [PR #301]: https://github.com/chenxiaolong/BasicSync/pull/301
 [PR #303]: https://github.com/chenxiaolong/BasicSync/pull/303
 [PR #305]: https://github.com/chenxiaolong/BasicSync/pull/305
+[PR #306]: https://github.com/chenxiaolong/BasicSync/pull/306
