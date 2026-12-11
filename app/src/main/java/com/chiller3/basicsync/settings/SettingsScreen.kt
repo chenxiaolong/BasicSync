@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -212,6 +213,8 @@ fun SettingsScreen(
     var missingSaf by rememberSaveable { mutableStateOf(emptyList<Uri>()) }
     var conflicts by rememberSaveable { mutableIntStateOf(0) }
 
+    val scrolledToTopOnce = rememberSaveable { mutableStateOf(false) }
+
     val watcher = rememberServiceEventWatcher(
         listener = object : ServiceEventListener() {
             override fun onMissingStoragePermissions(
@@ -221,6 +224,11 @@ fun SettingsScreen(
             ) {
                 missingLocal = local
                 missingSaf = saf
+
+                // Importing a config may result in additional permission prompts.
+                if (missingLocal || missingSaf.isNotEmpty()) {
+                    scrolledToTopOnce.value = false
+                }
             }
 
             override fun onExitRequested(watcher: ServiceEventWatcher) = onExit()
@@ -328,6 +336,7 @@ fun SettingsScreen(
         }
 
         SettingsContent(
+            scrolledToTopOnce = scrolledToTopOnce,
             serviceState = serviceState,
             importExportState = importExportState,
             inhibitBatteryOpt = inhibitBatteryOpt,
@@ -582,6 +591,7 @@ fun SettingsScreen(
 
 @Composable
 private fun SettingsContent(
+    scrolledToTopOnce: MutableState<Boolean>,
     serviceState: SyncthingService.ServiceState?,
     importExportState: ImportExportState?,
     inhibitBatteryOpt: Boolean,
@@ -711,15 +721,14 @@ private fun SettingsContent(
     var showProxyOverrideDialog by rememberSaveable { mutableStateOf(false) }
 
     val lazyListState = rememberLazyListState()
-    var scrolledToTopOnce by rememberSaveable { mutableStateOf(false) }
 
     // Permissions are checked asynchronously and when the new items are added to the top of the
     // list, the Compose AppBar does not change state to indicate that scrolling up is possible.
     // Scroll to the top once to ensure the user can see the new options.
-    if (!scrolledToTopOnce && missingPermissions.isNotEmpty()) {
+    if (!scrolledToTopOnce.value && missingPermissions.isNotEmpty()) {
         LaunchedEffect(Unit) {
             lazyListState.animateScrollToItem(0)
-            scrolledToTopOnce = true
+            scrolledToTopOnce.value = true
         }
     }
 
@@ -1146,6 +1155,7 @@ private fun PreviewSettingsScreen() {
             title = { Text(text = stringResource(R.string.app_name)) },
         ) { params ->
             SettingsContent(
+                scrolledToTopOnce = remember { mutableStateOf(false) },
                 serviceState = serviceState,
                 importExportState = null,
                 inhibitBatteryOpt = false,
