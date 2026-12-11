@@ -7,6 +7,14 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Request the media location access permission ([Issue #304], [PR #305])
+  * This prevents Android from altering images and videos during syncing to redact GPS location tags. Only some setups are affected:
+    * Shared folders that use storage access framework on all Android >=10 devices.
+    * Shared folders that use direct file access on certain Xiaomi devices.
+  * After granting the permission, Syncthing must be forced to reread all files inside the affected shared folders. The easiest way is to export and reimport the configuration. Removing and readding the shared folders also works.
+
 ### Version 3.32
 
 * Update Syncthing to 2.2.0 ([PR #303])
@@ -498,6 +506,7 @@
 [Issue #268]: https://github.com/chenxiaolong/BasicSync/issues/268
 [Issue #275]: https://github.com/chenxiaolong/BasicSync/issues/275
 [Issue #281]: https://github.com/chenxiaolong/BasicSync/issues/281
+[Issue #304]: https://github.com/chenxiaolong/BasicSync/issues/304
 [PR #2]: https://github.com/chenxiaolong/BasicSync/pull/2
 [PR #3]: https://github.com/chenxiaolong/BasicSync/pull/3
 [PR #4]: https://github.com/chenxiaolong/BasicSync/pull/4
@@ -709,3 +718,4 @@
 [PR #300]: https://github.com/chenxiaolong/BasicSync/pull/300
 [PR #301]: https://github.com/chenxiaolong/BasicSync/pull/301
 [PR #303]: https://github.com/chenxiaolong/BasicSync/pull/303
+[PR #305]: https://github.com/chenxiaolong/BasicSync/pull/305
