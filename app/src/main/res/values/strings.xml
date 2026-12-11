@@ -31,6 +31,10 @@
     <string name="pref_allow_local_network_name">Allow local network access</string>
     <!-- Reason for why the local network access permission is required. -->
     <string name="pref_allow_local_network_desc">Needed to connect to devices on the local network directly instead of passing through Syncthing\'s relay servers.</string>
+    <!-- Title for the preference shown when media location access is not granted on Android 10+. -->
+    <string name="pref_allow_media_location_name">Allow media location access</string>
+    <!-- Reason for why media location access is needed. This affects storage access framework on all devices and affects direct file access on devices from certain OEMs (like Xiaomi). -->
+    <string name="pref_allow_media_location_desc">Needed in certain setups to prevent Android from altering images and videos to redact GPS location tags.</string>
     <!-- Title for the preference shown when access to the local storage is not granted. This refers to Android's "all files access" permission. -->
     <string name="pref_local_storage_access_name">Allow local storage access</string>
     <!-- Reason why access to local storage access is needed. Local storage includes both internal storage and external storage. -->

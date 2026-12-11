@@ -57,6 +57,9 @@ The app is intentionally kept very basic so that the project is easy to maintain
     * Used for detecting when the device is connected to the network and if the network is unmetered.
 * `MANAGE_EXTERNAL_STORAGE` (Android >=11), `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` (Android <11)
     * Optionally used for accessing internal and external storage when a folder is configured for direct file access instead of using Android's [storage access framework](#storage-access-framework).
+* `ACCESS_MEDIA_LOCATION` (Android >=10)
+    * Prevents Android from altering images and videos during syncing to redact GPS location tags. The permission is optional, but strongly recommended to ensure files are synced losslessly.
+    * Without this permission, Android will perform the GPS location tag redaction for shared folders that use the storage access framework. On some devices, like Xiaomi devices, Android may also perform the redaction for shared folders using direct file access.
 * `RECEIVE_BOOT_COMPLETED`
     * Needed for automatically starting Syncthing after a reboot.
     * Autostart can be disabled from BasicSync's settings if desired.

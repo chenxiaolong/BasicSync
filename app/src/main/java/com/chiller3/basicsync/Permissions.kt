@@ -49,6 +49,12 @@ object Permissions {
             emptyArray()
         }
 
+    val MEDIA_LOCATION: Array<String> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        arrayOf(Manifest.permission.ACCESS_MEDIA_LOCATION)
+    } else {
+        emptyArray()
+    }
+
     /** Check if all permissions have been granted. */
     fun have(context: Context, permissions: Array<String>): Boolean = permissions.all {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED

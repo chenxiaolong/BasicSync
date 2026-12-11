@@ -125,6 +125,9 @@ fun SettingsScreen(
     val localNetworkGranted = remember(reloadPerms) {
         Permissions.have(context, Permissions.LOCAL_NETWORK)
     }
+    val mediaLocationGranted = remember(reloadPerms) {
+        Permissions.have(context, Permissions.MEDIA_LOCATION)
+    }
     // Hide this while loading to avoid jank in the usual case.
     var appHibernationDisabled by rememberSaveable { mutableStateOf(true) }
 
@@ -330,6 +333,7 @@ fun SettingsScreen(
             inhibitBatteryOpt = inhibitBatteryOpt,
             notificationsGranted = notificationsGranted,
             localNetworkGranted = localNetworkGranted,
+            mediaLocationGranted = mediaLocationGranted,
             appHibernationDisabled = appHibernationDisabled,
             missingLocalStorage = missingLocal,
             missingSafStorage = missingSaf,
@@ -357,6 +361,9 @@ fun SettingsScreen(
             },
             onLocalNetworkGrant = {
                 requestPermissionsRequired.launch(Permissions.LOCAL_NETWORK)
+            },
+            onMediaLocationGrant = {
+                requestPermissionsRequired.launch(Permissions.MEDIA_LOCATION)
             },
             onAppHibernationDisable = {
                 requestPermissionActivity.launch(
@@ -580,6 +587,7 @@ private fun SettingsContent(
     inhibitBatteryOpt: Boolean,
     notificationsGranted: Boolean,
     localNetworkGranted: Boolean,
+    mediaLocationGranted: Boolean,
     appHibernationDisabled: Boolean,
     missingLocalStorage: Boolean,
     missingSafStorage: List<Uri>,
@@ -602,6 +610,7 @@ private fun SettingsContent(
     onInhibitBatteryOptGrant: () -> Unit,
     onNotificationsGrant: () -> Unit,
     onLocalNetworkGrant: () -> Unit,
+    onMediaLocationGrant: () -> Unit,
     onAppHibernationDisable: () -> Unit,
     onLocalStorageGrant: () -> Unit,
     onSafStorageGrant: (Uri) -> Unit,
@@ -660,6 +669,14 @@ private fun SettingsContent(
                 title = stringResource(R.string.pref_allow_local_network_name),
                 summary = stringResource(R.string.pref_allow_local_network_desc),
                 onGrant = onLocalNetworkGrant,
+            ))
+        }
+        if (!mediaLocationGranted) {
+            add(MissingPermission(
+                key = "allow_media_location",
+                title = stringResource(R.string.pref_allow_media_location_name),
+                summary = stringResource(R.string.pref_allow_media_location_desc),
+                onGrant = onMediaLocationGrant,
             ))
         }
         if (!appHibernationDisabled) {
@@ -1134,6 +1151,7 @@ private fun PreviewSettingsScreen() {
                 inhibitBatteryOpt = false,
                 notificationsGranted = false,
                 localNetworkGranted = false,
+                mediaLocationGranted = false,
                 appHibernationDisabled = false,
                 missingLocalStorage = true,
                 missingSafStorage = listOf("content://${DOCUMENTSUI_AUTHORITY}/tree/primary%3afile".toUri()),
@@ -1156,6 +1174,7 @@ private fun PreviewSettingsScreen() {
                 onInhibitBatteryOptGrant = {},
                 onNotificationsGrant = {},
                 onLocalNetworkGrant = {},
+                onMediaLocationGrant = {},
                 onAppHibernationDisable = {},
                 onLocalStorageGrant = {},
                 onSafStorageGrant = {},
