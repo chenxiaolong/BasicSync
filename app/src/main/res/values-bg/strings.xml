@@ -6,7 +6,7 @@
     <string name="pref_header_advanced">Разширени</string>
     <string name="pref_header_about">Относно</string>
     <string name="pref_header_debug">Отстраняване на дефекти</string>
-    <string name="pref_inhibit_battery_opt_name">Изключване на оптимизацията на батерията</string>
+    <string name="pref_inhibit_battery_opt_name">Изключване на пестенето на батерията</string>
     <string name="pref_inhibit_battery_opt_desc">Необходимо за надеждна работа във фонов режим.</string>
     <string name="pref_allow_notifications_name">Разрешаване на известия</string>
     <string name="pref_allow_notifications_desc">Необходимо за надеждна работа във фонов режим и за стартиране и спиране на Syncthing.</string>
@@ -140,4 +140,8 @@
     <string name="pref_show_exit_name">Показване на „Изход“ бутона</string>
     <string name="pref_show_exit_desc">Показвайте бутон „Изход“ в постоянното известие. Приложението ще се тартира автоматично след рестартиране или при получаване на команда от дистанционното управление.</string>
     <string name="notification_action_exit">Изход</string>
+    <string name="pref_header_notifications">Известия</string>
+    <string name="pref_allow_local_network_name">Достъп до локалната мрежа</string>
+    <string name="pref_allow_local_network_desc">Необходимо за директно свързване с устройствата в локалната мрежа без използване на междинните сървъри на Syncthing.</string>
+    <string name="pref_allow_media_location_name">Достъп до местоположението на медийни файлове</string>
 </resources>
