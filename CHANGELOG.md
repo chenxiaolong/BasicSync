@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 3.33
 
 * Request the media location access permission ([Issue #304], [PR #305])
   * This prevents Android from altering images and videos during syncing to redact GPS location tags. Only some setups are affected:
