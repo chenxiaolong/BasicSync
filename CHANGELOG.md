@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 3.34
 
 * Fix invisible startup failure loop when using direct file access and a broken external storage device is connected ([Issue #310], [PR #312])
 * Sync translations from Weblate ([PR #311])
