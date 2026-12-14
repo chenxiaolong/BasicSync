@@ -295,7 +295,7 @@ func (app *SyncthingApp) NewMagicToken() string {
 }
 
 type SyncthingStatusReceiver interface {
-	OnCheckStoragePermissions(local0Sep string, saf0Sep string) error
+	OnCheckStoragePermissions(local0Sep string, saf0Sep string) (bool, error)
 
 	OnSyncthingStarted(app *SyncthingApp)
 
@@ -808,7 +808,7 @@ func eventLoop(
 
 				// Let Syncthing service know so that outdated (ignored by user)
 				// permission warnings for SAF URIs can be removed.
-				_ = checkStoragePermissions(cfg, receiver)
+				_, _ = checkStoragePermissions(cfg, receiver)
 
 				// Invalidate SAF virtual root so that the next call to the
 				// /rest/system/browse endpoint will requery the list of roots.
@@ -893,7 +893,7 @@ func startEventLoop(
 func checkStoragePermissions(
 	cfg config.Configuration,
 	receiver SyncthingStatusReceiver,
-) error {
+) (bool, error) {
 	var local0Sep strings.Builder
 	var saf0Sep strings.Builder
 
@@ -957,11 +957,11 @@ func Run(startup *SyncthingStartupConfig) error {
 	}
 	go cfg.Serve(ctx)
 
-	if err := checkStoragePermissions(cfg.RawCopy(), startup.Receiver); err != nil {
-		// We intentionally don't fail with an error because we don't want to
-		// show this as a fatal error to the user. There's special handling for
-		// permissions in SyncthingService.
-		log.Printf("Exiting because storage permissions denied: %v", err)
+	havePermissions, err := checkStoragePermissions(cfg.RawCopy(), startup.Receiver)
+	if err != nil {
+		return fmt.Errorf("failed to check storage permissions: %w", err)
+	} else if !havePermissions {
+		log.Printf("Exiting because storage permissions denied")
 		return nil
 	}
 

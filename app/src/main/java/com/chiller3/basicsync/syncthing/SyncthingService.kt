@@ -905,6 +905,8 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
                 // just toggling isConnectAllowed.
                 prefs.manualShouldRun = false
                 prefs.isManualMode = true
+                prefs.keepAlive = false
+                recheckPermissions = false
 
                 // stateChanged() will be called by onSharedPreferenceChanged().
             }
@@ -926,7 +928,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
         }
     }
 
-    override fun onCheckStoragePermissions(local0Sep: String, saf0Sep: String) {
+    override fun onCheckStoragePermissions(local0Sep: String, saf0Sep: String): Boolean {
         // We don't need to request permissions if the configured local directories are just the
         // external app directories. There's no way to select these directories via the UI, but the
         // user can still type them in.
@@ -936,7 +938,7 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
         for (path in unpack0Sep(local0Sep)) {
             val file = File(path).expandTilde().normalize()
 
-            if (!noPermDirs.any(file::startsWith)) {
+            if (!noPermDirs.any { it != null && file.startsWith(it) }) {
                 localRequiresPerms = true
                 break
             }
@@ -991,8 +993,10 @@ class SyncthingService : Service(), SyncthingStatusReceiver, DeviceStateListener
             // storage permission is denied, folders are still visible, so Syncthing thinks
             // everything was deleted.
             if (missingLocal) {
-                throw SecurityException("Missing local storage permissions")
+                Log.w(TAG, "Missing local storage permissions")
             }
+
+            return !missingLocal
         }
     }
 
