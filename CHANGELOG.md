@@ -10,6 +10,7 @@
 ### Unreleased
 
 * Fix invisible startup failure loop when using direct file access and a broken external storage device is connected ([Issue #310], [PR #312])
+* Sync translations from Weblate ([PR #311])
 
 ### Version 3.33
 
@@ -728,4 +729,5 @@
 [PR #305]: https://github.com/chenxiaolong/BasicSync/pull/305
 [PR #306]: https://github.com/chenxiaolong/BasicSync/pull/306
 [PR #308]: https://github.com/chenxiaolong/BasicSync/pull/308
+[PR #311]: https://github.com/chenxiaolong/BasicSync/pull/311
 [PR #312]: https://github.com/chenxiaolong/BasicSync/pull/312
