@@ -94,7 +94,7 @@
     <string name="web_ui_select_folder">Изберете папка</string>
     <string name="web_ui_scan_qr_code">Сканиране на QR код</string>
     <string name="notification_channel_failure_name">Сигнали за грешки</string>
-    <string name="notification_channel_failure_desc">Сигнали за грешки при стартиране на Syncthing</string>
+    <string name="notification_channel_failure_desc">Сигнали за грешки при работа на Syncthing</string>
     <string name="notification_channel_conflicts_name">Конфликти при синхронизация</string>
     <string name="notification_channel_conflicts_desc">Сигнали за конфликти, открити по време на синхронизация</string>
     <string name="notification_persistent_running_title">Syncthing работи</string>
@@ -144,4 +144,67 @@
     <string name="pref_allow_local_network_name">Достъп до локалната мрежа</string>
     <string name="pref_allow_local_network_desc">Необходимо за директно свързване с устройствата в локалната мрежа без използване на междинните сървъри на Syncthing.</string>
     <string name="pref_allow_media_location_name">Достъп до местоположението на медийни файлове</string>
+    <string name="pref_show_details_name">Подробни известия</string>
+    <string name="pref_sync_schedule_settings_name">Разписание за синхронизация</string>
+    <string name="notification_channel_persistent_name_started">Постоянни известия ако работи</string>
+    <string name="pref_start_on_boot_name">Стартиране със системата</string>
+    <string name="notification_channel_persistent_name_stopped">Постоянни известия ако не работи</string>
+    <string name="notification_channel_alerts_name">Известия на Syncthing</string>
+    <string name="notification_channel_alerts_desc">Заявки за у-ва/папки и други известия от Syncthing</string>
+    <string name="timestamp_started_at">Време на стартиране %s</string>
+    <string name="timestamp_stopped_at">Време на спиране: %s</string>
+    <string name="timestamp_starting_at">Планирано за %s</string>
+    <string name="timestamp_stopping_at">Спиране в %s</string>
+    <string name="quick_settings_tile_auto_mode">Автоматичен режим</string>
+    <string name="quick_settings_tile_manual_mode_stopped">Ръчно спряно</string>
+    <string name="quick_settings_tile_manual_mode_started">Ръчно стартирано</string>
+    <string name="pref_saf_folder_access_name">Разрешаване достъп до папката</string>
+    <string name="pref_sync_schedule_settings_desc">Периодично стартиране на Syncthing през фиксиран интервал от време.</string>
+    <string name="pref_allow_auto_mode_name">Разрешаване на автоматичен режим</string>
+    <string name="pref_allow_auto_mode_desc">Когато не е отметнато всички функции на автоматичния режим се скриват от приложението, известията и плочките за бърз достъп.</string>
+    <string name="pref_start_on_boot_desc">Автоматично стартиране на приложението след включване на устройството.</string>
+    <string name="dialog_sync_schedule_hint_idle">Време на бездействие</string>
+    <string name="dialog_proxy_override_hint">Адрес на прокси сървър</string>
+    <plurals name="notification_syncthing_alerts_title">
+        <item quantity="one">%d известие от Syncthing</item>
+        <item quantity="other">%d известия от Syncthing</item>
+    </plurals>
+    <plurals name="folder_state_idle">
+        <item quantity="one">%d синхронизирана папка</item>
+        <item quantity="other">%d синхронизирани папки</item>
+    </plurals>
+    <plurals name="folder_state_scanning">
+        <item quantity="one">%d проверявана папка</item>
+        <item quantity="other">%d проверявани папки</item>
+    </plurals>
+    <plurals name="folder_state_syncing">
+        <item quantity="one">%d синхронизираща се папка</item>
+        <item quantity="other">%d синхронизиращи се папки</item>
+    </plurals>
+    <plurals name="folder_state_cleaning">
+        <item quantity="one">Почистване на %d папка от стари файлове</item>
+        <item quantity="other">Почистване на %d папки от стари файлове</item>
+    </plurals>
+    <plurals name="folder_state_errored">
+        <item quantity="one">%d папка с грешка</item>
+        <item quantity="other">%d папки с грешка</item>
+    </plurals>
+    <plurals name="folder_state_starting">
+        <item quantity="one">%d папка стартира</item>
+        <item quantity="other">%d папки стартират</item>
+    </plurals>
+    <plurals name="device_state_connected">
+        <item quantity="one">%d свързано устройство</item>
+        <item quantity="other">%d свързани устройства</item>
+    </plurals>
+    <plurals name="device_state_syncing">
+        <item quantity="one">%d синхронизиращо се устройство</item>
+        <item quantity="other">%d синхронизиращи се устройства</item>
+    </plurals>
+    <plurals name="device_state_pending">
+        <item quantity="one">%d чакащо синхронизация устройство</item>
+        <item quantity="other">%d чакащи синхронизация устройства</item>
+    </plurals>
+    <string name="dialog_storage_type_title">Вид на хранилището</string>
+    <string name="dialog_storage_type_local_title">Директен достъп до файловете</string>
 </resources>
