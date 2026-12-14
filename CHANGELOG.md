@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Fix invisible startup failure loop when using direct file access and a broken external storage device is connected ([Issue #310], [PR #312])
+
 ### Version 3.33
 
 * Request the media location access permission ([Issue #304], [PR #305])
@@ -509,6 +513,7 @@
 [Issue #275]: https://github.com/chenxiaolong/BasicSync/issues/275
 [Issue #281]: https://github.com/chenxiaolong/BasicSync/issues/281
 [Issue #304]: https://github.com/chenxiaolong/BasicSync/issues/304
+[Issue #310]: https://github.com/chenxiaolong/BasicSync/issues/310
 [PR #2]: https://github.com/chenxiaolong/BasicSync/pull/2
 [PR #3]: https://github.com/chenxiaolong/BasicSync/pull/3
 [PR #4]: https://github.com/chenxiaolong/BasicSync/pull/4
@@ -723,3 +728,4 @@
 [PR #305]: https://github.com/chenxiaolong/BasicSync/pull/305
 [PR #306]: https://github.com/chenxiaolong/BasicSync/pull/306
 [PR #308]: https://github.com/chenxiaolong/BasicSync/pull/308
+[PR #312]: https://github.com/chenxiaolong/BasicSync/pull/312
