@@ -7,9 +7,9 @@
     <string name="pref_header_about">Hakkında</string>
     <string name="pref_header_debug">Hata ayıklama</string>
     <string name="pref_inhibit_battery_opt_name">Pil optimizasyonunu etkisizleştir</string>
-    <string name="pref_inhibit_battery_opt_desc">Arka planda güvenilir bir şekilde çalışması gerekir.</string>
+    <string name="pref_inhibit_battery_opt_desc">Arka planda güvenilir bir şekilde çalışması için gerekir.</string>
     <string name="pref_allow_notifications_name">Bildirimlere izin ver</string>
-    <string name="pref_allow_notifications_desc">Arka planda güvenilir bir şekilde çalıştırması ve Syncthing\'i başlatması ve durdurması gerekir.</string>
+    <string name="pref_allow_notifications_desc">Arka planda güvenilir bir şekilde çalışması ve Syncthing\'i başlatması ve durdurması için gerekir.</string>
     <string name="pref_local_storage_access_name">Yerel depolama erişimine izin ver</string>
     <string name="pref_local_storage_access_desc">Dahili ve harici depolamaya doğrudan dosya erişimine sahip olması amacıyla Syncthing için gerekir.</string>
     <string name="pref_disable_app_hibernation_name">Uygulama hazırda bekletmeyi etkisizleştir</string>
@@ -200,7 +200,7 @@
     </plurals>
     <string name="dialog_storage_type_title">Depolama türü</string>
     <string name="pref_allow_local_network_name">Yerel ağ erişimine izin ver</string>
-    <string name="pref_allow_local_network_desc">Syncthing\'in geçiş sunucularından geçmek yerine, yerel ağdaki cihazlara doğrudan bağlanmak gerekir.</string>
+    <string name="pref_allow_local_network_desc">Syncthing\'in geçiş sunucularından geçmek yerine, yerel ağdaki cihazlara doğrudan bağlanmak için gerekir.</string>
     <string name="pref_start_on_boot_name">Önyüklemede başlat</string>
     <string name="pref_start_on_boot_desc">Yeniden başlatmadan sonra uygulamayı otomatik olarak başlatın.</string>
     <string name="notification_channel_persistent_name_started">Başlatıldığında kalıcı bildirim</string>
@@ -212,7 +212,7 @@
     <string name="dialog_storage_type_saf_desc">Yalnızca seçilen klasöre izin verir, ancak daha yavaştır ve beklenmeyen eşitleme hatalarına neden olabilir.</string>
     <string name="pref_header_notifications">Bildirimler</string>
     <string name="pref_show_details_name">Ayrıntılı bildirimler</string>
-    <string name="pref_show_details_desc">Kalıcı bildirimde paylaşılan klasörlerin ve bağlı cihazların durumunu göster.</string>
+    <string name="pref_show_details_desc">Kalıcı bildirimde paylaşılan klasörlerin ve bağlı cihazların durumunu gösterir.</string>
     <string name="pref_network_allow_roaming_name">Mobil veriye izin ver (dolaşım)</string>
     <string name="pref_proxy_override_name">Vekil sunucu ayarlarını geçersiz kıl</string>
     <string name="pref_proxy_override_desc">Android\'in ağ ayarlarında belirtilen vekil sunucu yerine özel bir vekil sunucu kullanın.</string>
