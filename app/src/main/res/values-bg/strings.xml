@@ -114,17 +114,17 @@
     <string name="notification_action_manual_mode">Ръчен режим</string>
     <string name="notification_action_start">Стартиране</string>
     <string name="notification_action_stop">Спиране</string>
-    <string name="blocked_reason_no_storage_permissions">• Отказани разрешения за хранилището</string>
-    <string name="blocked_reason_manual">• Спрян ръчно</string>
-    <string name="blocked_reason_disconnected">• Няма мрежова връзка</string>
-    <string name="blocked_reason_metered_network">• Свързан към лимитирана мрежа</string>
-    <string name="blocked_reason_bad_network_type">• Типът мрежа не е разрешен</string>
-    <string name="blocked_reason_bad_wifi_ssid">• Свързан към блокирана Wi-Fi мрежа</string>
+    <string name="blocked_reason_no_storage_permissions">• Отказан достъп до хранилището</string>
+    <string name="blocked_reason_manual">• Спряно ръчно</string>
+    <string name="blocked_reason_disconnected">• Няма връзка с мрежа</string>
+    <string name="blocked_reason_metered_network">• Свързано към мрежа с отчитане на трафика</string>
+    <string name="blocked_reason_bad_network_type">• Видът на мрежата е забранен</string>
+    <string name="blocked_reason_bad_wifi_ssid">• Свързано към забранена безжична мрежа</string>
     <string name="blocked_reason_on_battery">• Работи на батерия</string>
-    <string name="blocked_reason_low_battery">• Нивото на батерията е ниско</string>
+    <string name="blocked_reason_low_battery">• Батерията е изтощена</string>
     <string name="blocked_reason_battery_saver">• Режимът за пестене на батерия е включен</string>
     <string name="blocked_reason_auto_sync_data">• Автоматичното синхронизиране е изключено</string>
-    <string name="blocked_reason_time_schedule">• Извън разписанието за синхронизация</string>
+    <string name="blocked_reason_time_schedule">• Извън графика за синхронизация</string>
     <plurals name="duration_seconds">
         <item quantity="one">%d секунда</item>
         <item quantity="other">%d секунди</item>
@@ -207,4 +207,17 @@
     </plurals>
     <string name="dialog_storage_type_title">Вид на хранилището</string>
     <string name="dialog_storage_type_local_title">Директен достъп до файловете</string>
+    <string name="pref_allow_multicast_desc">Разрешението за приемане на обявяващи пакети подобрява надеждността за местно откриване на цената на изразходване на батерия.</string>
+    <string name="pref_allow_multicast_name">Приемане на обявяващи пакети</string>
+    <string name="dialog_storage_type_saf_title">Софтуерна рамка за достъп до хранилището</string>
+    <string name="pref_sync_schedule_idle_desc">Спиране на Syncthing преди края на времето ако най-малко едно устройство е свързано и във всички папки няма движение за %1$s.</string>
+    <string name="pref_sync_schedule_idle_name">Предсрочно спиране при бездействие</string>
+    <string name="pref_allow_media_location_desc">Необходимо в някои случаи, за да попречи на Андроид да премахне етикетите за местоположение на изображения и видео.</string>
+    <string name="pref_show_details_desc">Показване на състоянието на споделените папки и свързаните устройства в постоянно известие.</string>
+    <string name="pref_proxy_override_name">Подменяне настройките на прокси сървър</string>
+    <string name="pref_proxy_override_desc">Използване на собствен прокси сървър вместо системния на Андроид.</string>
+    <string name="pref_network_allow_roaming_name">Разрешаване на мобилни данни (роуминг)</string>
+    <string name="pref_sync_schedule_battery_only_desc">При захранване от мрежата график не се използва.</string>
+    <string name="pref_sync_schedule_battery_only_name">График само при работа на батерия</string>
+    <string name="alert_browser_not_found">Няма достъпен мрежов четец.</string>
 </resources>
