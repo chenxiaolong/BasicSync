@@ -311,7 +311,7 @@ fun SettingsScreen(
 
                 val result = params.snackbarHostState.showSnackbar(
                     message = msg,
-                    if (isTv) {
+                    actionLabel = if (isTv) {
                         null
                     } else {
                         details?.let { resources.getString(R.string.action_details) }

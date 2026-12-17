@@ -30,6 +30,7 @@ import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -42,18 +43,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.union
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -62,11 +65,13 @@ import com.chiller3.basicsync.Permissions
 import com.chiller3.basicsync.R
 import com.chiller3.basicsync.extension.DOCUMENTSUI_AUTHORITY
 import com.chiller3.basicsync.extension.DOCUMENTSUI_PRIMARY_ID
+import com.chiller3.basicsync.extension.toSingleLineString
 import com.chiller3.basicsync.syncthing.SyncthingSafClient
 import com.chiller3.basicsync.syncthing.SyncthingService
 import com.chiller3.basicsync.ui.AppScreen
 import com.chiller3.basicsync.ui.PreferenceDefaults
 import java.io.ByteArrayInputStream
+import java.io.IOException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 
@@ -89,6 +94,8 @@ private fun jsEscape(s: String) = buildString {
         append('}')
     }
 }
+
+private data class SnackbarAlert(@StringRes val id: Int, val error: String?)
 
 @Composable
 fun WebUiScreen(
@@ -157,6 +164,12 @@ fun WebUiScreen(
             }
         },
     )
+
+    fun isGuiUri(uri: Uri): Boolean {
+        val guiUri = guiUri ?: return false
+
+        return uri.scheme == guiUri.scheme && uri.host == guiUri.host && uri.port == guiUri.port
+    }
 
     fun onFolderSelected(type: String, path: String) {
         webView.evaluateJavascript("onFolderSelected(\"${jsEscape(type)}\", \"${jsEscape(path)}\");") {}
@@ -349,47 +362,65 @@ fun WebUiScreen(
         }
     }
 
-    var showAlert by remember { mutableIntStateOf(0) }
+    var showAlert by remember { mutableStateOf<SnackbarAlert?>(null) }
+    var showErrorDialog by rememberSaveable { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(true) }
 
     val webViewClient = remember {
         object : WebViewClient() {
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
-                val guiCert = guiCert!!
-
                 try {
+                    if (!isGuiUri(error.url.toUri())) {
+                        throw IllegalStateException("Connecting to non-GUI URL: $error")
+                    }
+
                     val cert = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         error.certificate.x509Certificate
                     } else {
                         val bundle = SslCertificate.saveState(error.certificate)
                         loadDer(bundle.getByteArray("x509-certificate")!!)
                     }
-                    val guiCert = guiCert
-
-                    if (cert != null) {
-                        cert.verify(guiCert.publicKey)
-                        @SuppressLint("WebViewClientOnReceivedSslError")
-                        handler.proceed()
-                        return
+                    if (cert == null) {
+                        throw IOException("Server did not present a certificate")
                     }
+
+                    // SslError can report multiple errors, but it doesn't seem to always do so. For
+                    // example, a self-signed certificate with notBefore after the current time only
+                    // results in only SSL_IDMISMATCH without SSL_UNTRUSTED or SSL_NOTYETVALID.
+                    // SslErrorHandler.proceed() also results in WebView skipping other TLS checks,
+                    // so we have to perform all validation explicitly.
+                    //
+                    // Currently, that is pinning the leaf certificate to the certificate that the
+                    // service was started with and checking notBefore and notAfter. commonName and
+                    // subjectAltNames are intentionally ignored due to the nature of how Syncthing
+                    // is accessed. We rely solely on certificate pinning to ensure we connect to
+                    // the desired Syncthing instance.
+                    if (cert != guiCert) {
+                        throw IOException("Does not match pinned certificate: $cert != $guiCert")
+                    }
+
+                    cert.checkValidity()
+
+                    @SuppressLint("WebViewClientOnReceivedSslError")
+                    handler.proceed()
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to validate GUI certificate", e)
-                }
+                    handler.cancel()
 
-                super.onReceivedSslError(view, handler, error)
+                    showAlert = SnackbarAlert(R.string.alert_tls_error, e.toSingleLineString())
+                }
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
-                val guiUri = guiUri!!
 
-                if (uri.scheme == guiUri.scheme && uri.host == guiUri.host && uri.port == guiUri.port) {
+                if (isGuiUri(uri)) {
                     return false
                 } else {
                     try {
                         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
                     } catch (_: ActivityNotFoundException) {
-                        showAlert = R.string.alert_browser_not_found
+                        showAlert = SnackbarAlert(R.string.alert_browser_not_found, null)
                     }
                     return true
                 }
@@ -408,14 +439,10 @@ fun WebUiScreen(
                 loading = false
             }
 
-            override fun onLoadResource(view: WebView?, url: String?) {
-                val uri = Uri.parse(url)
-                val guiUri = guiUri!!
+            override fun onLoadResource(view: WebView, url: String) {
+                val uri = url.toUri()
 
-                if (uri.scheme == guiUri.scheme
-                    && uri.host == guiUri.host
-                    && uri.port == guiUri.port
-                    && uri.path == "/rest/debug/support") {
+                if (isGuiUri(uri) && uri.path == "/rest/debug/support") {
                     // We don't support downloading. DownloadListener is a terrible API that doesn't
                     // support reading the response to the current request. Using that to feed the
                     // download URL to download manager would cause two support bundles to be
@@ -437,7 +464,7 @@ fun WebUiScreen(
 
                         context.startActivity(intent)
                     } catch (_: ActivityNotFoundException) {
-                        showAlert = R.string.alert_documentsui_not_found
+                        showAlert = SnackbarAlert(R.string.alert_documentsui_not_found, null)
                     }
                 }
             }
@@ -549,16 +576,48 @@ fun WebUiScreen(
             }
         }
 
-        if (showAlert != 0) {
-            val message = stringResource(showAlert)
+        showAlert?.let { alert ->
+            val latestOnClose by rememberUpdatedState(onClose)
 
             LaunchedEffect(Unit) {
-                params.snackbarHostState.showSnackbar(
-                    message = message,
-                    withDismissAction = true,
+                // Snack bars are not focusable on TVs, so just show the dialog directly.
+                if (isTv) {
+                    showErrorDialog = alert.error
+                }
+
+                val result = params.snackbarHostState.showSnackbar(
+                    message = resources.getString(alert.id),
+                    actionLabel = if (isTv) {
+                        null
+                    } else {
+                        alert.error?.let { resources.getString(R.string.action_details) }
+                    },
+                    withDismissAction = !isTv,
                 )
-                showAlert = 0
+                showAlert = null
+
+                when (result) {
+                    SnackbarResult.Dismissed -> {
+                        if (!isTv && alert.error != null) {
+                            latestOnClose()
+                        }
+                    }
+                    SnackbarResult.ActionPerformed -> {
+                        showErrorDialog = alert.error
+                    }
+                }
             }
+        }
+
+        showErrorDialog?.let { message ->
+            ErrorDetailsDialog(
+                message = message,
+                onDismiss = {
+                    showErrorDialog = null
+                    onClose()
+                },
+                showCopy = !isTv,
+            )
         }
     }
 }

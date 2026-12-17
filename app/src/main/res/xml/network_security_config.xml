@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Andrew Gunnerson
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<network-security-config>
+    <base-config>
+        <trust-anchors>
+            <!--
+                We intentionally allow nothing. We don't connect to any external servers on the JVM
+                side, and we want all of WebView's requests to fail its builtin TLS validation so we
+                can perform certificate pinning in WebUiScreen.
+            -->
+        </trust-anchors>
+    </base-config>
+</network-security-config>

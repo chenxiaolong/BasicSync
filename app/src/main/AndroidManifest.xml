@@ -83,6 +83,7 @@
         android:enableOnBackInvokedCallback="true"
         android:hasFragileUserData="true"
         android:memtagMode="sync"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
         android:requestRawExternalStorageAccess="true"
         android:roundIcon="@mipmap/ic_launcher_round"

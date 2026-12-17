@@ -207,6 +207,8 @@
     <string name="alert_tv_inhibit_battery_opt">Disabling \"battery\" optimizations requires manual steps on Android TV.</string>
     <!-- Detailed message for alert shown when trying to disable "battery" optimizations on Android TV. -->
     <string name="alert_tv_inhibit_battery_opt_details">Android TV has no UI for disabling \"battery\" optimizations, but it is still required to run Syncthing in the background reliably. This must be done by running the following adb command.</string>
+    <!-- Alert shown when connecting to the web UI fails due to TLS certificate issues. -->
+    <string name="alert_tls_error">Failed to connect to web UI due to TLS error</string>
 
     <!-- Title of the dialog for picking whether to use direct file access or Android's storage access framework. -->
     <string name="dialog_storage_type_title">Storage type</string>
