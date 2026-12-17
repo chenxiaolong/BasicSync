@@ -81,6 +81,20 @@ Syncthing listens on the loopback interface and is available via `127.0.0.1:8384
 
 For basic authentication, the default password is the API token. Changing the password is supported.
 
+## Other apps losing permissions
+
+With Android's September 2026 security patches, other apps may lose permissions to shared files when they are synced in certain setups:
+
+* Shared folders that use direct file access **are not** affected.
+* Shared folders that use the storage access framework **are** affected.
+* [**GrapheneOS only**] Shared folders that use direct file access when storage scopes is enabled **are** affected.
+
+There is no workaround for affected setups besides removing the shared folder and re-adding it with the unaffected setup.
+
+This issue happens because Android revokes permissions to files as part of updating its media database when the files are renamed or deleted, even for non-media files. To ensure data safety, Syncthing updates files during syncing by first writing the new data to a temporary file and then renaming it on top of the original file to replace it. Thus, every update results in files being renamed and permissions being revoked.
+
+The first setup is not affected because BasicSync can delay Android's media database update until after Syncthing has completed its update/rename operation on a file. This workaround is not possible with the other setups.
+
 ## Storage access framework
 
 **For GrapheneOS users**: Use the OS-level storage scopes feature instead. It allows direct file access without the limitations of Android's storage access framework described below.
