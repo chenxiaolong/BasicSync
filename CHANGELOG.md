@@ -7,6 +7,10 @@
     to update the actual links at the bottom of the file.
 -->
 
+### Unreleased
+
+* Improve TLS validation for web UI WebView ([PR #313])
+
 ### Version 3.34
 
 * Fix invisible startup failure loop when using direct file access and a broken external storage device is connected ([Issue #310], [PR #312])
@@ -731,3 +735,4 @@
 [PR #308]: https://github.com/chenxiaolong/BasicSync/pull/308
 [PR #311]: https://github.com/chenxiaolong/BasicSync/pull/311
 [PR #312]: https://github.com/chenxiaolong/BasicSync/pull/312
+[PR #313]: https://github.com/chenxiaolong/BasicSync/pull/313
