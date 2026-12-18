@@ -5,9 +5,9 @@ go 1.26.2
 require (
 	github.com/syncthing/syncthing v0.0.0
 	go.foxforensics.eu/go-zip v1.0.0
-	golang.org/x/mobile v0.0.0-20261202152028-1141fba19917
-	golang.org/x/net v0.63.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/mobile v0.0.0-20261210021432-8278c22f72ca
+	golang.org/x/net v0.65.0
+	golang.org/x/sys v0.51.0
 )
 
 replace github.com/syncthing/syncthing v0.0.0 => ../external/syncthing
@@ -70,9 +70,9 @@ require (
 	github.com/wlynxg/anet v0.0.5 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20260819154853-08b0e4226688 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260819154853-08b0e4226688 // indirect
