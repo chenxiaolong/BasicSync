@@ -7,7 +7,7 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Unreleased
+### Version 3.35
 
 * Improve TLS validation for web UI WebView ([PR #313])
 * Make error details dialog content scrollable ([PR #315])
