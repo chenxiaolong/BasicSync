@@ -10,6 +10,7 @@
 ### Unreleased
 
 * Improve TLS validation for web UI WebView ([PR #313])
+* Make error details dialog content scrollable ([PR #315])
 
 ### Version 3.34
 
@@ -736,3 +737,4 @@
 [PR #311]: https://github.com/chenxiaolong/BasicSync/pull/311
 [PR #312]: https://github.com/chenxiaolong/BasicSync/pull/312
 [PR #313]: https://github.com/chenxiaolong/BasicSync/pull/313
+[PR #315]: https://github.com/chenxiaolong/BasicSync/pull/315
