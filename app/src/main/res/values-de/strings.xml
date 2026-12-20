@@ -225,4 +225,5 @@
     <string name="pref_allow_multicast_name">Eingehende Ankündigungspakete zulassen</string>
     <string name="pref_allow_media_location_name">Zugriff auf den Mediespeicherort zulassen</string>
     <string name="pref_allow_media_location_desc">Wird in bestimmten Konfigurationen benötigt, um zu verhindern, dass Android Bilder und Videos verändert, um GPS-Standortdaten zu entfernen.</string>
+    <string name="alert_tls_error">Aufgrund eines TLS-Fehlers konnte keine Verbindung zur Web-Benutzeroberfläche hergestellt werden</string>
 </resources>
