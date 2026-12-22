@@ -44,7 +44,7 @@
     <string name="pref_network_allow_ethernet_name">Luba traadiga võrgus</string>
     <string name="dialog_error_details_title">Vea üksikasjad</string>
     <string name="dialog_new_folder_title">Uus kaust</string>
-    <string name="pref_local_storage_access_desc">Vajalik Syncthingile ligipääsuks kohalikule andmeruumile kaustas <tt>/sdcard</tt>.</string>
+    <string name="pref_local_storage_access_desc">Vajalik Syncthingile ligipääsuks sisemisele ja välisele andmeruumile.</string>
     <string name="pref_disable_app_hibernation_name">Keela rakenduse uinumine</string>
     <string name="pref_disable_app_hibernation_desc">Vajalik selleks, et Android ei eemaldaks mingi aja möödumisel rakenduse õigusi.</string>
     <string name="pref_open_web_ui_name">Ava veebipõhine kasutajaliides</string>
@@ -95,4 +95,19 @@
     <string name="notification_action_exit">Välju</string>
     <string name="pref_run_on_battery_name">Töötamine akutoitel</string>
     <string name="pref_run_on_battery_desc">Töötamine akutoitel on lubatud, kui selle laetus on vähemalt %1$d%%. Laadija ühendamisel töötab Syncthing alati.</string>
+    <string name="pref_header_notifications">Teavitused</string>
+    <string name="pref_allow_local_network_name">Luba ligipääs kohtvõrgule</string>
+    <string name="quick_settings_tile_auto_mode">Automaatrežiim</string>
+    <string name="notification_persistent_exporting_title">Ekspordin seadistust</string>
+    <string name="dialog_proxy_override_hint">Proksi võrguaadress</string>
+    <string name="pref_show_details_name">Üksikasjalikud teavitused</string>
+    <string name="notification_channel_alerts_name">Syncthingi teated</string>
+    <string name="notification_channel_failure_name">Teated ebaõnnestumise kohta</string>
+    <string name="notification_channel_conflicts_name">Sünkroonimiskonfliktid</string>
+    <string name="notification_persistent_importing_title">Impordin seadistust</string>
+    <string name="quick_settings_tile_manual_mode_stopped">Käsitsi lõpetatud</string>
+    <string name="quick_settings_tile_manual_mode_started">Käsitsi käivitatud</string>
+    <string name="dialog_storage_type_title">Andmeruumi tüüp</string>
+    <string name="pref_sync_schedule_settings_name">Sünkroonimisgraafik</string>
+    <string name="pref_proxy_override_name">Eira proksi seadistusi</string>
 </resources>
