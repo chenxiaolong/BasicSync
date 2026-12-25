@@ -125,6 +125,15 @@ For developers of other Syncthing apps, the custom filesystem scheme that BasicS
     * If a subpath is present, it represents a relative path within the SAF tree indicated by the first path component.
     * Supporting both the empty path and also subpaths allows Syncthing's `/rest/system/browse?filesystem=saf` API endpoint to work.
 
+## `.nomedia` file conflicts
+
+When a folder contains `.nomedia` files and is shared across multiple Android >=12 devices, those files might frequently encounter conflicts. This is caused by Android [writing to the file](https://android.googlesource.com/platform/packages/providers/MediaProvider/+/7e730f3bec92dc8cab442cd760a5af9e88da220b) as part of its normal media scanning and media database operations. It causes the file to alternate between being empty or being a text file containing the absolute path of itself. The media database also gets updated when Syncthing is syncing other files in the shared folder, which increases the chance of `.nomedia` conflicts.
+
+There are a couple of workarounds for avoiding these conflicts:
+
+* Add `.nomedia` to Syncthing's ignore patterns for the shared folder. This method is useful, for example, if the shared folder is used by an app that will always recreate the `.nomedia` file anyway.
+* Delete `.nomedia` and recreate it as a folder instead of a file. This may cause Android's media scanner to perform unnecessary rescans though and it only works on [Android >=13](https://android.googlesource.com/platform/packages/providers/MediaProvider/+/438b9c0f6ee98fbf6bd99bb2c43d6b5cf6a46a6b).
+
 ## Remote control
 
 When the "Allow remote control" setting is enabled, BasicSync will report the current state of Syncthing to other apps and allow them to control when Syncthing runs. This uses Android's broadcast mechanism.
