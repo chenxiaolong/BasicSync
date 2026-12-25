@@ -253,4 +253,5 @@
     <string name="pref_allow_multicast_name">Recevoir les paquets d\'annonce</string>
     <string name="pref_allow_media_location_name">Autoriser l\'accès à l\'emplacement des média</string>
     <string name="pref_allow_media_location_desc">Parfois requis pour empêcher Android de modifier images et vidéos en enlevant les balises de géolocalisation.</string>
+    <string name="alert_tls_error">Échec de connexion à l\'interface web (erreur TLS)</string>
 </resources>

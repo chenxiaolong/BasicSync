@@ -255,4 +255,5 @@
     <string name="pref_allow_multicast_desc">Zezwolenie na przychodzące pakiety rozgłoszeń poprawia niezawodność lokalnego wykrywania, ale może skutkować większym zużyciem baterii.</string>
     <string name="pref_allow_media_location_name">Zezwól na dostęp do lokalizacji plików multimedialnych</string>
     <string name="pref_allow_media_location_desc">W niektórych konfiguracjach jest to niezbędne, aby uniemożliwić systemowi Android modyfikowanie zdjęć i filmów w celu usunięcia znaczników lokalizacji GPS.</string>
+    <string name="alert_tls_error">Nie udało się połączyć z interfejsem sieciowym z powodu błędu TLS</string>
 </resources>
