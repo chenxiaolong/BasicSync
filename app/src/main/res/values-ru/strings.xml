@@ -255,4 +255,5 @@
     <string name="pref_allow_multicast_desc">Разрешение приёма входящих пакетов анонсирования – повысит надёжность локального обнаружения, но может увеличить расход заряда батареи.</string>
     <string name="pref_allow_media_location_name">Разрешить доступ к геоданным медиафайлов</string>
     <string name="pref_allow_media_location_desc">Необходимо в некоторых случаях, чтобы Android не удалял GPS-метки местоположения из изображений и видео.</string>
+    <string name="alert_tls_error">Не удалось подключиться к веб-интерфейсу: ошибка TLS</string>
 </resources>

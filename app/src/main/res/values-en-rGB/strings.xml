@@ -40,4 +40,20 @@
     <string name="pref_respect_battery_saver_desc">Only run when Android\'s battery saver mode is disabled.</string>
     <string name="pref_respect_auto_sync_data_name">Respect auto-sync data setting</string>
     <string name="pref_respect_auto_sync_data_desc">Only run when Android\'s auto-sync data setting is enabled.</string>
+    <string name="pref_allow_media_location_name">Allow media location access</string>
+    <string name="pref_allow_media_location_desc">Needed in certain setups to prevent Android from altering images and videos to redact GPS location tags.</string>
+    <string name="pref_sync_schedule_settings_name">Sync schedule</string>
+    <string name="pref_sync_schedule_settings_desc">Run Syncthing periodically based on a fixed time interval.</string>
+    <string name="pref_keep_alive_name">Keep Syncthing alive</string>
+    <string name="pref_keep_alive_desc">When Syncthing should not run, pause it instead of shutting it down. This avoids a potential performance hit when scanning large folders on startup.</string>
+    <string name="pref_remote_control_name">Allow remote control</string>
+    <string name="pref_remote_control_desc">Allow external apps to switch to auto mode or manually start and stop Syncthing.</string>
+    <string name="pref_allow_auto_mode_name">Allow auto mode</string>
+    <string name="pref_allow_auto_mode_desc">When disabled, all auto mode functionality is completely removed from the app, notification, and quick settings tile.</string>
+    <string name="pref_show_exit_name">Show Exit button</string>
+    <string name="pref_show_exit_desc">Show an Exit button in the persistent notification. The app will automatically start again after a reboot or when receiving a remote control command.</string>
+    <string name="pref_show_details_name">Detailed notifications</string>
+    <string name="pref_show_details_desc">Show the status of shared folders and connected devices in the persistent notification.</string>
+    <string name="pref_start_on_boot_name">Start on boot</string>
+    <string name="pref_start_on_boot_desc">Automatically start the app after a reboot.</string>
 </resources>

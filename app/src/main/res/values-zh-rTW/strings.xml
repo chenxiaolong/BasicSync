@@ -223,4 +223,5 @@
     <string name="pref_allow_multicast_desc">允許傳入廣播封包可提高區域探索的可靠性，但可能會增加電池耗電量。</string>
     <string name="pref_allow_media_location_name">允許存取媒體位置</string>
     <string name="pref_allow_media_location_desc">在特定設定下需要此權限。以防止 Android 系統修改圖片和影片來隱藏 GPS 位置標籤。</string>
+    <string name="alert_tls_error">因 TLS 錯誤而無法連線至網頁界面</string>
 </resources>

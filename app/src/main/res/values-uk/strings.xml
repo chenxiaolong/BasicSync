@@ -255,4 +255,5 @@
     <string name="pref_allow_media_location_desc">Просить Android не змінювати зображення й відео, вилучаючи GPS-теги місцеперебування.</string>
     <string name="pref_allow_multicast_name">Отримувати пакунки оголошень</string>
     <string name="pref_allow_multicast_desc">Завдяки вхідним пакункам оголошень локальне виявлення надійніше — але більше навантажує акумулятор.</string>
+    <string name="alert_tls_error">Не вдалося під’єднатися до вебінтерфейсу через помилку TLS</string>
 </resources>
