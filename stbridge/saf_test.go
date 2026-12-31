@@ -1277,7 +1277,7 @@ func TestWatch(t *testing.T) {
 	}
 }
 
-func TestGlob(t *testing.T) {
+func TestFilesystemGlob(t *testing.T) {
 	watchManager := &safWatchManager{}
 	node := &safNode{
 		uri:            "0",
@@ -1315,11 +1315,21 @@ func TestGlob(t *testing.T) {
 
 	_, opts := newTestClient()
 
+	filesystem := &safFilesystem{
+		opts:     opts,
+		treeUri:  node.uri,
+		rootPath: "",
+		root:     node,
+		options:  []fs.Option{},
+	}
+
 	for _, i := range []struct {
 		glob     string
 		expected []string
 	}{
-		{glob: "", expected: []string{}},
+		// fsutil.Glob() returns an empty string when passed an empty string for
+		// some reason.
+		{glob: "", expected: []string{""}},
 		{glob: "3", expected: []string{}},
 		{glob: "1", expected: []string{"1"}},
 		{glob: "*", expected: []string{"1", "2"}},
@@ -1328,7 +1338,7 @@ func TestGlob(t *testing.T) {
 		{glob: "*/*", expected: []string{"1/a"}},
 		{glob: "*/*/*", expected: []string{}},
 	} {
-		results, err := node.Glob(opts, i.glob)
+		results, err := fsutilGlob(filesystem, i.glob)
 		if err != nil {
 			t.Fatal(err)
 		}

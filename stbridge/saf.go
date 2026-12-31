@@ -13,7 +13,6 @@ import (
 	"math"
 	"net/url"
 	"os"
-	"path/filepath"
 	"runtime"
 	"runtime/debug"
 	"slices"
@@ -1243,70 +1242,6 @@ func (sn *safNode) StopWatchingRecursively() {
 	sn.stopWatchingRecursivelyLocked()
 }
 
-func (sn *safNode) glob(
-	opts *safOpts,
-	currentPath string,
-	patternComponents,
-	results []string,
-) ([]string, error) {
-	if len(patternComponents) == 0 {
-		if len(currentPath) > 0 {
-			results = append(results, currentPath)
-		}
-
-		return results, nil
-	}
-
-	children, err := sn.getChildren(opts, true)
-	if err != nil {
-		// Filesystem errors are ignored.
-		return results, nil
-	}
-
-	for name, child := range children {
-		matches, err := filepath.Match(patternComponents[0], name)
-		if err != nil {
-			return results, err
-		}
-
-		if matches {
-			newResults, err := child.glob(
-				opts,
-				rawPathJoin(currentPath, name),
-				patternComponents[1:],
-				results,
-			)
-			results = newResults
-			if err != nil {
-				return results, err
-			}
-		}
-	}
-
-	return results, nil
-}
-
-// Return all paths that match the specified pattern. Like [filepath.Glob],
-// filesystem errors are ignored. Only errors related to the input path or
-// pattern being invalid will be returned.
-//
-// All returned paths are relative to this current node, not the root node.
-//
-// This function will trigger a refresh of expired children fields for every
-// node matching components in the pattern up to, but excluding, the child.
-func (sn *safNode) Glob(opts *safOpts, pattern string) ([]string, error) {
-	implLogf("Glob", "sn=%q, pattern=%q", sn.uri, pattern)
-
-	// Syncthing's default BasicFilesystem just uses filepath.Glob(), which does
-	// not support recursive globs (**). We can match one component at a time.
-	components, err := safePathComponents(pattern)
-	if err != nil {
-		return nil, err
-	}
-
-	return sn.glob(opts, "", components, []string{})
-}
-
 // Create a new root node from a SAF URI.
 //
 // The info and children fields will be immediately refreshed.
@@ -1767,10 +1702,6 @@ func (sfs *safFilesystem) Unhide(name string) error {
 	return err
 }
 
-func (sfs *safFilesystem) Glob(pattern string) ([]string, error) {
-	return sfs.root.Glob(sfs.opts, pattern)
-}
-
 func (sfs *safFilesystem) Roots() ([]string, error) {
 	if sfs.treeUri == "" {
 		return sfs.root.DirNames(sfs.opts, "")
@@ -1779,7 +1710,7 @@ func (sfs *safFilesystem) Roots() ([]string, error) {
 	return []string{encodeTreeUri(sfs.treeUri)}, nil
 }
 
-func (sfs *safFilesystem) Usage(name string) (fs.Usage, error) {
+func (sfs *safFilesystem) Usage() (fs.Usage, error) {
 	// We can't make use of COLUMN_CAPACITY_BYTES and COLUMN_AVAILABLE_BYTES
 	// from the DocumentsProvider's queryRoots() because we don't have
 	// permissions to SAF roots URIs.

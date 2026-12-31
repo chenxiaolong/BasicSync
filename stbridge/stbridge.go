@@ -54,6 +54,9 @@ func Version() string {
 	return build.Version
 }
 
+//go:linkname fsutilGlob github.com/syncthing/syncthing/internal/fsutil.Glob
+func fsutilGlob(fs fs.Filesystem, pattern string) (matches []string, err error)
+
 func cleanOldFiles() {
 	// We only clean up a subset of what upstream syncthing does since the
 	// initial release started with 2.x and certain features aren't enabled.
@@ -73,7 +76,7 @@ func cleanOldFiles() {
 		baseFs := fs.NewFilesystem(fs.FilesystemTypeBasic, baseDir)
 
 		for glob, dur := range globs {
-			entries, err := baseFs.Glob(glob)
+			entries, err := fsutilGlob(baseFs, glob)
 			if err != nil {
 				log.Printf("Failed to match glob: %q: %v", glob, err)
 				continue
